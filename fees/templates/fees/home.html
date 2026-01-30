@@ -1,0 +1,24 @@
+{% extends 'fees/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card p-5 text-center shadow">
+            <h1 class="mb-4">Student Fee Portal</h1>
+            <p class="text-muted">Enter the student's admission number to view their current fee statement and payment history.</p>
+            
+            <form method="POST" class="mt-4">
+                {% csrf_token %}
+                <div class="input-group input-group-lg mb-3">
+                    <input type="text" name="admission_number" class="form-control" placeholder="Admission Number" required>
+                    <button class="btn btn-primary" type="submit">Check Fees</button>
+                </div>
+            </form>
+            
+            <div class="mt-3">
+                <small class="text-secondary">Note: Only parents of the registered student can access this data.</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

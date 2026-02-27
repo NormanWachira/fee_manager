@@ -50,5 +50,10 @@
         <hr>
         <p><strong>Outstanding Balance: {{ student.balance_remaining }} KES</strong></p>
     </div>
+<form method="post" action="{% url 'chatbot' %}">
+    {% csrf_token %}
+    <input name="message" placeholder="Ask the AI assistant">
+    <button type="submit">Ask</button>
+</form>
 </body>
 </html>

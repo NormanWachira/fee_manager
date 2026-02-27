@@ -21,4 +21,9 @@
         </div>
     </div>
 </div>
+<form method="post" action="{% url 'chatbot' %}">
+    {% csrf_token %}
+    <input name="message" placeholder="Ask the AI assistant">
+    <button type="submit">Ask</button>
+</form>
 {% endblock %}

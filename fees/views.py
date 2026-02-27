@@ -35,3 +35,28 @@ def print_statement(request, admission_number):
         'payments': student.payments.all().order_by('-date_paid'),
     }
     return render(request, 'fees/statement_print.html', context)
+from django.http import JsonResponse
+from django.shortcuts import render
+
+def chatbot(request):
+    if request.method == "POST":
+        message = request.POST.get("message", "").lower()
+
+        if "balance" in message:
+            response = "Please log in to check your balance."
+        elif "fee" in message:
+            response = "Form 1: 50,000 | Form 2: 52,000 | Form 3: 54,000 | Form 4: 56,000."
+        elif "pay" in message:
+            response = "Payments can be made via school account or mobile money."
+        elif "hello" in message:
+            response = "Hello! I am your AI Fee Assistant."
+        else:
+            response = "Sorry, I didn't understand that."
+
+        return JsonResponse({"response": response})
+
+    return JsonResponse({"response": "Invalid request"})
+from django.shortcuts import render
+
+def choose_login(request):
+    return render(request, "fees/choose_login.html")
